@@ -3,7 +3,7 @@
  * Plugin Name: FAQ Section - Elementor Widget
  * Plugin URI: https://yoursite.com/faq-section-elementor-widget
  * Description: Adds a custom Elementor widget for rendering FAQ Custom Post Type as an accessible accordion section for page bottoms.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: Your Name
  * Author URI: https://yoursite.com
  * Text Domain: faq-section-elementor
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FAQ_SECTION_ELEMENTOR_VERSION', '1.3.0');
+define('FAQ_SECTION_ELEMENTOR_VERSION', '1.4.0');
 define('FAQ_SECTION_ELEMENTOR_FILE', __FILE__);
 define('FAQ_SECTION_ELEMENTOR_PATH', plugin_dir_path(__FILE__));
 define('FAQ_SECTION_ELEMENTOR_URL', plugin_dir_url(__FILE__));

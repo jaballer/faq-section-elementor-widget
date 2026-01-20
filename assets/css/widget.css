@@ -11,9 +11,9 @@
    ======================================== */
 
 .faq-section-elementor-wrapper {
-    margin-top: 4rem;
-    margin-bottom: 2rem;
-    padding-top: 3rem;
+    /* margin-top: 4rem; */
+    /* margin-bottom: 2rem; */
+    /* padding-top: 3rem; */
     border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
@@ -66,9 +66,9 @@
     font-size: 0.95rem;
 }
 
-.faq-style-compact .accordion-item {
+/* .faq-style-compact .accordion-item {
     margin-bottom: 0.5rem;
-}
+} */
 
 /* Comfortable style - more breathing room (default) */
 .faq-style-comfortable .accordion-button {
@@ -80,9 +80,9 @@
     padding: 1.25rem 1.5rem;
 }
 
-.faq-style-comfortable .accordion-item {
+/* .faq-style-comfortable .accordion-item {
     margin-bottom: 1rem;
-}
+} */
 
 /* ========================================
    Empty State (Editor Only)

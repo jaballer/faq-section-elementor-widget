@@ -379,15 +379,17 @@ class FAQ_Section_Elementor_Widget extends Widget_Base {
         );
 
         $this->add_control(
-            'output_schema',
+            'schema_type',
             array(
-                'label' => esc_html__('Output FAQPage Schema', 'faq-section-elementor'),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__('Yes', 'faq-section-elementor'),
-                'label_off' => esc_html__('No', 'faq-section-elementor'),
-                'return_value' => 'yes',
-                'default' => 'yes',
-                'description' => esc_html__('Output JSON-LD structured data for SEO', 'faq-section-elementor'),
+                'label' => esc_html__('Schema Type', 'faq-section-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'question',
+                'options' => array(
+                    'question' => esc_html__('Question (for sections)', 'faq-section-elementor'),
+                    'faqpage' => esc_html__('FAQPage (for main content)', 'faq-section-elementor'),
+                    'none' => esc_html__('None (disable schema)', 'faq-section-elementor'),
+                ),
+                'description' => esc_html__('Question schema is best for FAQ sections within other content. FAQPage is for dedicated FAQ pages.', 'faq-section-elementor'),
             )
         );
 
@@ -665,7 +667,7 @@ class FAQ_Section_Elementor_Widget extends Widget_Base {
                         }
 
                         // Store for schema
-                        if ('yes' === $settings['output_schema']) {
+                        if (!empty($settings['schema_type']) && $settings['schema_type'] !== 'none') {
                             $faq_items[] = array(
                                 'question' => get_the_title(),
                                 'answer' => $answer,
@@ -708,8 +710,8 @@ class FAQ_Section_Elementor_Widget extends Widget_Base {
 
                 <?php
                 // Output schema if enabled
-                if ('yes' === $settings['output_schema'] && !empty($faq_items)) {
-                    $this->render_schema($faq_items);
+                if (!empty($settings['schema_type']) && $settings['schema_type'] !== 'none' && !empty($faq_items)) {
+                    $this->render_schema($faq_items, $settings['schema_type']);
                 }
                 ?>
             <?php endif; ?>
@@ -718,41 +720,73 @@ class FAQ_Section_Elementor_Widget extends Widget_Base {
     }
 
     /**
-     * Render FAQPage schema
+     * Render FAQ schema
      *
      * @param array $faq_items FAQ items.
+     * @param string $schema_type Schema type: 'question' or 'faqpage'.
      */
-    protected function render_schema($faq_items) {
-        $schema = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'FAQPage',
-            'mainEntity' => array(),
-        );
+    protected function render_schema($faq_items, $schema_type = 'question') {
+        if ($schema_type === 'faqpage') {
+            // Output FAQPage schema (for pages where FAQs are main content)
+            $schema = array(
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => array(),
+            );
 
-        foreach ($faq_items as $item) {
-            // Clean answer for schema
-            $answer_text = wp_strip_all_tags($item['answer']);
-            $answer_text = preg_replace('/\s+/', ' ', $answer_text);
-            $answer_text = trim($answer_text);
-            
-            // Optional: truncate very long answers
-            if (strlen($answer_text) > 5000) {
-                $answer_text = substr($answer_text, 0, 5000) . '...';
+            foreach ($faq_items as $item) {
+                // Clean answer for schema
+                $answer_text = wp_strip_all_tags($item['answer']);
+                $answer_text = preg_replace('/\s+/', ' ', $answer_text);
+                $answer_text = trim($answer_text);
+                
+                // Optional: truncate very long answers
+                if (strlen($answer_text) > 5000) {
+                    $answer_text = substr($answer_text, 0, 5000) . '...';
+                }
+
+                $schema['mainEntity'][] = array(
+                    '@type' => 'Question',
+                    'name' => wp_strip_all_tags($item['question']),
+                    'acceptedAnswer' => array(
+                        '@type' => 'Answer',
+                        'text' => $answer_text,
+                    ),
+                );
             }
 
-            $schema['mainEntity'][] = array(
-                '@type' => 'Question',
-                'name' => wp_strip_all_tags($item['question']),
-                'acceptedAnswer' => array(
-                    '@type' => 'Answer',
-                    'text' => $answer_text,
-                ),
-            );
-        }
+            echo '<script type="application/ld+json">';
+            echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            echo '</script>';
+            
+        } else {
+            // Output individual Question schemas (for FAQ sections within other content)
+            foreach ($faq_items as $item) {
+                // Clean answer for schema
+                $answer_text = wp_strip_all_tags($item['answer']);
+                $answer_text = preg_replace('/\s+/', ' ', $answer_text);
+                $answer_text = trim($answer_text);
+                
+                // Optional: truncate very long answers
+                if (strlen($answer_text) > 5000) {
+                    $answer_text = substr($answer_text, 0, 5000) . '...';
+                }
 
-        echo '<script type="application/ld+json">';
-        echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        echo '</script>';
+                $schema = array(
+                    '@context' => 'https://schema.org',
+                    '@type' => 'Question',
+                    'name' => wp_strip_all_tags($item['question']),
+                    'acceptedAnswer' => array(
+                        '@type' => 'Answer',
+                        'text' => $answer_text,
+                    ),
+                );
+
+                echo '<script type="application/ld+json">';
+                echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                echo '</script>' . "\n";
+            }
+        }
     }
 }
 
