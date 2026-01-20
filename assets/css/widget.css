@@ -169,3 +169,13 @@
         display: none;
     }
 }
+
+.accordion-body a {
+    text-decoration: underline;
+    color: var(--bs-primary, #6f42c1);
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: var(--bs-primary-dark, #5a35a0);
+    }
+}
