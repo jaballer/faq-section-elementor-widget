@@ -1,0 +1,350 @@
+/**
+ * FAQ Section Widget Styles
+ *
+ * @package FAQ_Section_Elementor
+ */
+
+/* ========================================
+   Section Wrapper
+   ======================================== */
+
+.faq-section-elementor-wrapper {
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .faq-section-elementor-wrapper {
+        border-top-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* ========================================
+   Section Heading
+   ======================================== */
+
+.faq-section-heading {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: currentColor;
+}
+
+/* ========================================
+   Intro Text
+   ======================================== */
+
+.faq-section-intro {
+    margin-bottom: 2rem;
+    color: currentColor;
+    opacity: 0.85;
+}
+
+.faq-section-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   Accordion Container
+   ======================================== */
+
+.faq-accordion {
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   FAQ Items
+   ======================================== */
+
+.faq-item {
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+    .faq-item {
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Compact style */
+.faq-style-compact .faq-item {
+    margin-bottom: 0.5rem;
+}
+
+/* Comfortable style */
+.faq-style-comfortable .faq-item {
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   FAQ Question Button
+   ======================================== */
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: none;
+    background: transparent;
+    color: currentColor;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Compact style */
+.faq-style-compact .faq-question {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+}
+
+/* Comfortable style */
+.faq-style-comfortable .faq-question {
+    padding: 1.25rem 1.5rem;
+    font-size: 1.05rem;
+}
+
+/* Hover state */
+.faq-question:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+@media (prefers-color-scheme: dark) {
+    .faq-question:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* Focus state - enhanced accessibility */
+.faq-question:focus {
+    outline: none;
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+/* Active/expanded state */
+.faq-question[aria-expanded="true"] {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+    .faq-question[aria-expanded="true"] {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+/* ========================================
+   Question Text
+   ======================================== */
+
+.faq-question-text {
+    flex: 1;
+}
+
+/* ========================================
+   FAQ Icons
+   ======================================== */
+
+.faq-icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.faq-icon svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Default: collapsed icon visible */
+.faq-icon-collapsed {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.faq-icon-expanded {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+/* When expanded: switch icons */
+.faq-question[aria-expanded="true"] .faq-icon-collapsed {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+.faq-question[aria-expanded="true"] .faq-icon-expanded {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+/* ========================================
+   FAQ Answer Panel
+   ======================================== */
+
+.faq-answer {
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+.faq-answer[hidden] {
+    display: block;
+    height: 0;
+    visibility: hidden;
+}
+
+.faq-answer:not([hidden]) {
+    height: auto;
+    visibility: visible;
+}
+
+/* ========================================
+   Answer Content
+   ======================================== */
+
+.faq-answer-content {
+    padding: 0 1.25rem 1.25rem 1.25rem;
+    color: currentColor;
+    opacity: 0.9;
+}
+
+/* Compact style */
+.faq-style-compact .faq-answer-content {
+    padding: 0 1rem 1rem 1rem;
+}
+
+/* Comfortable style */
+.faq-style-comfortable .faq-answer-content {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.faq-answer-content > *:first-child {
+    margin-top: 0;
+}
+
+.faq-answer-content > *:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   Empty State (Editor Only)
+   ======================================== */
+
+.faq-section-empty-state {
+    padding: 2rem;
+    border: 2px dashed rgba(0, 0, 0, 0.2);
+    border-radius: 0.5rem;
+    text-align: center;
+    color: currentColor;
+    opacity: 0.6;
+}
+
+@media (prefers-color-scheme: dark) {
+    .faq-section-empty-state {
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+}
+
+.faq-section-empty-state p {
+    margin: 0;
+    font-style: italic;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 768px) {
+    .faq-section-elementor-wrapper {
+        margin-top: 3rem;
+        padding-top: 2rem;
+    }
+
+    .faq-section-heading {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .faq-question {
+        padding: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .faq-answer-content {
+        padding: 0 1rem 1rem 1rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .faq-section-heading {
+        font-size: 1.5rem;
+    }
+
+    .faq-question {
+        padding: 0.875rem;
+        font-size: 0.9rem;
+    }
+
+    .faq-answer-content {
+        padding: 0 0.875rem 0.875rem 0.875rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    .faq-section-elementor-wrapper {
+        border-top: 1px solid #000;
+    }
+
+    .faq-item {
+        border: 1px solid #000;
+        page-break-inside: avoid;
+    }
+
+    .faq-answer {
+        display: block !important;
+        height: auto !important;
+        visibility: visible !important;
+    }
+
+    .faq-answer[hidden] {
+        display: block !important;
+        height: auto !important;
+        visibility: visible !important;
+    }
+
+    .faq-icon {
+        display: none;
+    }
+}
