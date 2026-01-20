@@ -635,14 +635,24 @@ class FAQ_Section_Elementor_Widget extends Widget_Base {
             <?php endif; ?>
 
             <?php if ($query->have_posts()) : ?>
-                <div class="faq-accordion" id="<?php echo esc_attr($instance_id); ?>">
+                <div class="accordion" id="<?php echo esc_attr($instance_id); ?>">
                     <?php
                     $index = 0;
                     $faq_items = array();
+                    $is_first = true;
                     while ($query->have_posts()) :
                         $query->the_post();
-                        $item_id = $instance_id . '-item-' . $index;
-                        $panel_id = $instance_id . '-panel-' . $index;
+                        $accordion_id = $instance_id . '-' . $index;
+                        $heading_id = 'heading-' . $accordion_id;
+                        $collapse_id = 'collapse-' . $accordion_id;
+                        
+                        // Determine if this item should be open initially
+                        $should_be_open = false;
+                        if ($settings['initially_open'] === 'first' && $is_first) {
+                            $should_be_open = true;
+                        } elseif ($settings['initially_open'] === 'index' && $index == $settings['open_index']) {
+                            $should_be_open = true;
+                        }
                         
                         // Get answer content
                         if ('excerpt' === $settings['content_source'] && has_excerpt()) {
@@ -662,39 +672,35 @@ class FAQ_Section_Elementor_Widget extends Widget_Base {
                             );
                         }
                         ?>
-                        <div class="faq-item">
-                            <button 
-                                class="faq-question" 
-                                id="<?php echo esc_attr($item_id); ?>"
-                                aria-expanded="false"
-                                aria-controls="<?php echo esc_attr($panel_id); ?>"
-                            >
-                                <span class="faq-question-text"><?php the_title(); ?></span>
-                                <?php if ('yes' === $settings['show_icons']) : ?>
-                                    <span class="faq-icon" aria-hidden="true">
-                                        <svg class="faq-icon-collapsed" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M8 4V12M4 8H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                        </svg>
-                                        <svg class="faq-icon-expanded" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M4 8H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                        </svg>
-                                    </span>
-                                <?php endif; ?>
-                            </button>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="<?php echo esc_attr($heading_id); ?>">
+                                <button 
+                                    class="accordion-button <?php echo $should_be_open ? '' : 'collapsed'; ?>" 
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#<?php echo esc_attr($collapse_id); ?>"
+                                    aria-expanded="<?php echo $should_be_open ? 'true' : 'false'; ?>"
+                                    aria-controls="<?php echo esc_attr($collapse_id); ?>"
+                                >
+                                    <?php the_title(); ?>
+                                </button>
+                            </h3>
                             <div 
-                                class="faq-answer" 
-                                id="<?php echo esc_attr($panel_id); ?>"
-                                role="region"
-                                aria-labelledby="<?php echo esc_attr($item_id); ?>"
-                                hidden
+                                id="<?php echo esc_attr($collapse_id); ?>"
+                                class="accordion-collapse collapse <?php echo $should_be_open ? 'show' : ''; ?>"
+                                aria-labelledby="<?php echo esc_attr($heading_id); ?>"
+                                <?php if ($settings['allow_multiple'] !== 'yes') : ?>
+                                data-bs-parent="#<?php echo esc_attr($instance_id); ?>"
+                                <?php endif; ?>
                             >
-                                <div class="faq-answer-content">
+                                <div class="accordion-body">
                                     <?php echo $answer; // Already escaped above ?>
                                 </div>
                             </div>
                         </div>
                         <?php
                         $index++;
+                        $is_first = false;
                     endwhile;
                     wp_reset_postdata();
                     ?>
